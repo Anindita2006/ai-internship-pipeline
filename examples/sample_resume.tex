@@ -1,0 +1,66 @@
+% ATS-safe one-page resume template.
+% Compiles with plain `pdflatex` — no fontawesome, no moderncv, no exotic fonts.
+% Uses only packages confirmed available: geometry, enumitem, titlesec, hyperref, xcolor.
+% Fill in bracketed content. Keep bullet points as \item lines under \resumeItemListStart/End.
+
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage{geometry}
+\geometry{left=0.65in, right=0.65in, top=0.55in, bottom=0.55in}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section headings: small caps, bottom rule
+\titleformat{\section}{\bfseries\large}{}{0em}{}[\vspace{-0.6em}\hrulerule]
+\newcommand{\hrulerule}{\color{black}\rule{\linewidth}{0.6pt}}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+% Reusable entry commands
+\newcommand{\resumeHeader}[4]{
+  \begin{center}
+    {\Huge \scshape #1} \\ \vspace{2pt}
+    #2 \quad|\quad #3 \quad|\quad #4
+  \end{center}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \textbf{#1} \hfill #2 \\
+  \textit{#3} \hfill \textit{#4} \\
+}
+
+\newcommand{\resumeProject}[3]{
+  \textbf{#1} $|$ \textit{#2} \hfill #3 \\
+}
+
+\newlist{resumeItems}{itemize}{2}
+\setlist[resumeItems]{leftmargin=0.18in, label=\textbullet, itemsep=0pt, topsep=2pt, parsep=0pt}
+\newcommand{\resumeItemListStart}{\begin{resumeItems}}
+\newcommand{\resumeItemListEnd}{\end{resumeItems}}
+
+\begin{document}
+
+\resumeHeader{Asha Example}{asha@example.com}{+91 00000 00000}{github.com/example}
+
+\section{Education}
+\resumeSubheading{Example College}{2024 -- 2028}{B.Tech, Computer Science}{CGPA 8.5}
+
+\section{Technical Skills}
+\textbf{Languages:} Python, Java, SQL \\
+\textbf{Tools:} Git, LangGraph, Streamlit
+
+\section{Projects}
+\resumeProject{FAQ Chatbot}{Python, LangGraph}{2026}
+\resumeItemListStart
+  \item Built a chatbot that answers questions from a set of documents and cites its sources.
+  \item Wrote 20 test questions to check the answers.
+\resumeItemListEnd
+
+\end{document}
