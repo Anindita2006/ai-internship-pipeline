@@ -1,0 +1,11 @@
+# Never commit personal data
+Resume_Master.*
+answers.md
+seen.csv
+batch_*.md
+photo.*
+.env
+__pycache__/
+*.aux
+*.log
+*.out
